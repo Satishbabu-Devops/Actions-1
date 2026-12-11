@@ -1,0 +1,28 @@
+name: Multiple Jobs
+
+on: workflow_dispatch
+
+jobs:
+  job1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Job 1
+        run: |
+          echo "Executing Job 1"
+          hostname
+
+  job2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Job 2
+        run: |
+          echo "Executing Job 2"
+          hostname
+
+  job3:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Job 3
+        run: |
+          echo "Executing Job 3"
+          hostname
