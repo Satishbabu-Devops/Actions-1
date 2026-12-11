@@ -1,8 +1,31 @@
 name: First Workflow
+
 on: workflow_dispatch
+
 jobs:
   hello:
     runs-on: ubuntu-latest
     steps:
       - name: Print Hello
         run: echo "Hello GitHub Actions"
+
+      - name: Check Operating System
+        run: cat /etc/os-release
+
+      - name: Check Hostname
+        run: hostname
+
+      - name: Check Current User
+        run: whoami
+
+      - name: Check Working Directory
+        run: pwd
+
+      - name: Check CPU
+        run: nproc
+
+      - name: Check Memory
+        run: free -h
+
+      - name: Check Disk Space
+        run: df -h
