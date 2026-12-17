@@ -1,0 +1,18 @@
+name: GitHub Context
+
+on: workflow_dispatch
+
+jobs:
+  context-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print GitHub Context
+        run: |
+          echo "Run Number: $GITHUB_RUN_NUMBER"
+          echo "Run ID: $GITHUB_RUN_ID"
+          echo "Run Attempt: $GITHUB_RUN_ATTEMPT"
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Commit SHA: $GITHUB_SHA"
+          echo "Triggered By: $GITHUB_ACTOR"
+          echo "Workflow Name: $GITHUB_WORKFLOW"
+          echo "Branch: $GITHUB_REF_NAME"
