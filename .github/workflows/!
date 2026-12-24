@@ -1,0 +1,32 @@
+name: Checkout Basics
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  checkout-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Before Checkout
+        run: |
+          echo "Before Checkout"
+          pwd
+          ls -la
+
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: After Checkout
+        run: |
+          echo "After Checkout"
+          pwd
+          ls -la
+
+      - name: Verify Git Information
+        run: |
+          git remote -v
+          git branch
+          git log --oneline
