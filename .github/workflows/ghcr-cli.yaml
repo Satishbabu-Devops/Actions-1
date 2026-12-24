@@ -1,0 +1,37 @@
+name: GHCR CLI Pipeline
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE_NAME: ghcr.io/satishbabu-devops/accessories
+  IMAGE_VERSION: ${{ github.run_number }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clone Repository
+        run: git clone https://github.com/Satishbabu-Devops/Actions-1.git
+
+      - name: Build Docker Image
+        run: |
+          cd Actions-1
+          docker build -t "$IMAGE_NAME:$IMAGE_VERSION" .
+
+      - name: Login to GHCR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      - name: Push Docker Image
+        run: |
+          docker push "$IMAGE_NAME:$IMAGE_VERSION"
+
+      - name: Logout
+        run: docker logout ghcr.io
