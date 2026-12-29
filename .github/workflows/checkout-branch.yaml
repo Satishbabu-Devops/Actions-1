@@ -1,0 +1,29 @@
+name: Checkout Specific Branch
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  checkout-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Develop Branch
+        uses: actions/checkout@v6
+        with:
+          ref: develop
+
+      - name: Verify Branch Information
+        run: |
+          echo "Triggering Ref: $GITHUB_REF"
+
+          echo "Current Branch:"
+          git branch --show-current
+
+          echo "Available Files:"
+          ls -la
+
+          echo "Develop File Content:"
+          cat develop.txt
