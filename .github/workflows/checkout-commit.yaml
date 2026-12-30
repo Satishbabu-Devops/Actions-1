@@ -1,0 +1,37 @@
+name: Checkout Specific Commit
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  checkout-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Specific Commit
+        uses: actions/checkout@v6
+        with:
+          ref: b6eb29eed3204f8efb46b42775f5a01721387f1c
+
+      - name: Verify Commit Information
+        run: |
+          echo "Triggering Ref: $GITHUB_REF"
+
+          echo "Triggering Commit: $GITHUB_SHA"
+
+          echo "Checked Out Commit:"
+          git rev-parse HEAD
+
+          echo "Current Branch:"
+          git branch
+
+          echo "Commit History:"
+          git log --oneline
+
+          echo "Available Files:"
+          ls -la
+
+          echo "Dockerfile Content:"
+          cat Dockerfile
