@@ -1,0 +1,67 @@
+name: Checkout Fetch Depth
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-depth-1:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Verify Git History
+        run: |
+          echo "Commit History:"
+          git log --oneline
+
+          echo "Commit Count:"
+          git rev-list --count HEAD
+
+          echo "Is Shallow Repository:"
+          git rev-parse --is-shallow-repository
+
+  fetch-depth-2:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+
+      - name: Verify Git History
+        run: |
+          echo "Commit History:"
+          git log --oneline
+
+          echo "Commit Count:"
+          git rev-list --count HEAD
+
+          echo "Is Shallow Repository:"
+          git rev-parse --is-shallow-repository
+
+  fetch-depth-0:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Verify Git History
+        run: |
+          echo "Commit History:"
+          git log --oneline
+
+          echo "Commit Count:"
+          git rev-list --count HEAD
+
+          echo "Is Shallow Repository:"
+          git rev-parse --is-shallow-repository
