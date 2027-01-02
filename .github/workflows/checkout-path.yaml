@@ -1,0 +1,55 @@
+name: Checkout Custom Directory
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  checkout-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Before Checkout
+        run: |
+          echo "Current Directory:"
+          pwd
+          ls -la
+
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+        with:
+          path: application
+
+      - name: After Checkout
+        run: |
+          echo "Current Directory:"
+          pwd
+
+          echo "Workspace:"
+          echo "$GITHUB_WORKSPACE"
+
+          echo "Workspace Contents:"
+          ls -la
+
+          echo "Application Directory Contents:"
+          ls -la application
+
+      - name: Verify Git Information
+        working-directory: application
+        run: |
+          echo "Current Directory:"
+          pwd
+
+          echo "Current Branch:"
+          git branch --show-current
+
+          echo "Git History:"
+          git log --oneline
+
+          echo "Dockerfile Content:"
+          cat Dockerfile
+
+      - name: Verify Final Working Directory
+        run: |
+          pwd
