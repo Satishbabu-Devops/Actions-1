@@ -1,0 +1,48 @@
+name: Checkout Public Repository
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  checkout-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display Workflow Repository
+        run: |
+          echo "Workflow Repository: $GITHUB_REPOSITORY"
+          echo "Workspace: $GITHUB_WORKSPACE"
+          pwd
+          ls -la
+
+      - name: Checkout External Repository
+        uses: actions/checkout@v6
+        with:
+          repository: docker/getting-started
+          path: external-app
+		run: |
+		  echo "Workflow Repository:"
+		  echo "$GITHUB_REPOSITORY"
+
+      - name: Verify External Repository
+        working-directory: external-app
+        run: |
+          echo "Current Directory:"
+          pwd
+
+          echo "Workflow Repository:"
+          echo "$GITHUB_REPOSITORY"
+
+          echo "Checked Out Repository:"
+          git remote -v
+
+          echo "Current Branch:"
+          git branch --show-current
+
+          echo "Commit History:"
+          git log --oneline
+
+          echo "Available Files:"
+          ls -la
