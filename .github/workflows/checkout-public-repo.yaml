@@ -22,9 +22,6 @@ jobs:
         with:
           repository: docker/getting-started
           path: external-app
-	run: |
-	  echo "Workflow Repository:"
-	  echo "$GITHUB_REPOSITORY"
 
       - name: Verify External Repository
         working-directory: external-app
